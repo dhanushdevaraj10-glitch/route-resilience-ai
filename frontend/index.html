@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Resilience Dashboard</title>
+    <meta name="description" content="AI-powered Route Resilience and Bottleneck Detection Dashboard">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <h1>Resilience<span>AI</span></h1>
+            </div>
+            
+            <div class="upload-section">
+                <h3>Ingest Data</h3>
+                <p>Upload drone/satellite imagery to run the pipeline.</p>
+                <div class="upload-box" id="uploadBox">
+                    <input type="file" id="imageInput" accept="image/png, image/jpeg" hidden>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Click to Upload</span>
+                </div>
+            </div>
+
+            <div class="metrics-section">
+                <h3>Critical Bottlenecks</h3>
+                <ul class="node-list" id="nodeList">
+                    <li class="empty-state">No data ingested yet.</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Network Overview</h2>
+                <div class="status-badge" id="statusBadge">Awaiting Input</div>
+            </header>
+            
+            <div class="visualization-container">
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <div class="placeholder-text" id="placeholderText">
+                        Upload an image to visualize the extracted road graph and critical nodes.
+                    </div>
+                    <img id="maskImage" src="" alt="Road Mask" style="display: none;">
+                    <canvas id="overlayCanvas"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
