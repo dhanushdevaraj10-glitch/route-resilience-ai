@@ -3,7 +3,7 @@ uvicorn
 torch
 torchvision
 numpy
-opencv-python
+opencv-python-headless
 networkx
 scikit-image
 pydantic
